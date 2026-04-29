@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AARYA Muscular Dystrophy Welfare Association (AMDWA)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --green-dark:#0b3f2f;
+      --green-mid:#2f8f78;
+      --beige:#e6dcb6;
+      --cream:#fff8e8;
+    }
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--cream);
+      color:#0f1724;
+      margin:0;
+    }
+    .maxw { max-width:1100px; margin-left:auto; margin-right:auto; }
+    .card-shadow { box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    .press-text { white-space: pre-line; }
+    .nav-btn { background: transparent; border: none; color: inherit; font-weight:600; cursor:pointer; }
+  </style>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      const t = document.getElementById(id);
+      if(!t) return;
+      t.style.display = 'block';
+      window.scrollTo(0,0);
+      const mobile = document.getElementById('mobile-menu');
+      if(mobile) mobile.classList.add('hidden');
+    }
+
+    function toggleReadMore() {
+      const more = document.getElementById('full-press');
+      const btn = document.getElementById('readmore-btn');
+      if(!more) return;
+      if(more.style.display === 'block') {
+        more.style.display='none';
+        btn.innerText='Read More →';
+      } else {
+        more.style.display='block';
+        btn.innerText='Show Less';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const h = location.hash.replace('#','');
+      if(h && document.getElementById(h)) showPage(h); else showPage('home');
+    });
+  </script>
+</head>
+
+<body class="text-gray-900">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-[var(--green-dark)] text-white shadow-md">
+    <div class="maxw px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-4">
+        <!-- asset: assets/logo.png -->
+        <img src="assets/logo.png" alt="AMDWA logo" class="h-16 w-16 object-contain rounded-md" />
+        <div>
+          <div class="text-xl font-extrabold">AMDWA</div>
+          <div class="text-xs text-[rgba(255,255,255,0.85)]">AARYA Muscular Dystrophy Welfare Association</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <button class="nav-btn" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" onclick="showPage('about')">About</button>
+        <button class="nav-btn" onclick="showPage('donate')">Donate</button>
+        <button class="nav-btn" onclick="showPage('join')">Join Us</button>
+      </div>
+
+      <div class="md:hidden">
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Open menu">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-[var(--green-dark)] text-white px-6 pb-6">
+      <div class="flex flex-col gap-3 pt-2">
+        <button class="text-left py-2 nav-btn" onclick="showPage('home')">Home</button>
+        <button class="text-left py-2 nav-btn" onclick="showPage('about')">About</button>
+        <button class="text-left py-2 nav-btn" onclick="showPage('donate')">Donate</button>
+        <button class="text-left py-2 nav-btn" onclick="showPage('join')">Join Us</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="h-24"></div>
+
+  <!-- HOME PAGE -->
+  <main id="home" class="page" style="display:none">
+    <!-- Hero -->
+    <section class="w-full">
+      <div class="w-full h-[72vh] md:h-[78vh] bg-cover bg-center flex items-center justify-center relative" style="background-image:url('assets/hero-photo.jpg');">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 text-center px-6 text-white max-w-3xl">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Together for a Stronger Tomorrow</h1>
+          <p class="text-lg md:text-xl mb-6">Supporting families affected by Muscular Dystrophy</p>
+          <div class="flex items-center justify-center gap-4">
+            <button onclick="showPage('donate')" class="bg-[var(--green-mid)] hover:bg-[var(--green-dark)] text-white px-6 py-3 rounded-lg font-semibold">Donate Now</button>
+            <button onclick="showPage('join')" class="bg-[var(--beige)] hover:bg-[var(--green-mid)] text-black px-6 py-3 rounded-lg font-semibold">Join Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL VIDEO -->
+    <section class="px-6 py-16 bg-[var(--cream)]">
+      <div class="maxw text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Watch Our Journey</h2>
+        <div class="max-w-4xl mx-auto">
+          <video controls class="w-full h-64 md:h-[520px] rounded-lg card-shadow bg-black">
+            <source src="assets/video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- In The Press (with full press hidden behind Read More) -->
+    <section class="px-6 py-16 bg-white">
+      <div class="maxw text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">In The Press</h2>
+
+        <div class="max-w-3xl mx-auto bg-[var(--beige)] p-6 rounded-xl card-shadow text-left">
+          <h3 class="text-xl md:text-2xl font-semibold mb-2">One Day National Seminar on Pulmonary Care</h3>
+          <p class="text-sm md:text-base mb-2">Held on 8th June 2025 in Gurgaon, hosted by Gitika Anand. Experts discussed challenges and solutions for Muscular Dystrophy patients, featuring Dr. Mayank Kapoor and companies like ResMed and Sanrai Med.</p>
+
+          <div id="full-press" class="press-text hidden text-sm md:text-base mt-2">
+The Bharat MD Foundation in association with AMD Welfare Association organized a One Day National Seminar entitled “Pulmonary Awareness Camp for Muscular Dystrophy Patients”. This event was hosted by Mrs Gitika Anand, President AMDWA & took place on 8th Jun 2025 from 09.30 AM to 04.00 PM in Gurgaon, bringing together the leading experts, researchers, and healthcare professionals in this crucial field of Pulmonary management. This seminar proposed to include discussions on the latest advancements in the field of muscular dystrophies and assistive devices.
+
+Dr Mayank Kapoor, Pulmonologist associated with Paras Hospital Gurgaon, was the Chief Guest & Speaker for the day and participated in a crucial panel discussion focused on Muscular Dystrophy Patients’ healthcare landscape and challenges posed during diagnosis, management and prevention. During this event, Dr Mayank engaged with parents of affected children, clinicians, and advocacy groups, fostering meaningful dialogue on the pressing healthcare challenges faced by communities. This interaction provided a platform for stakeholders to share insights, experiences, and innovative strategies to improve pulmonary healthcare outcomes.
+
+Companies like ResMed India Pvt Ltd, a subsidiary of Global Company ResMed & a leading provider of Medical Devices & software solutions for Sleep & Respiratory Care, associated with our organizations for this event and showcased the latest Bi-Pap & C-Pap machines with accessories and educated the patients on the use & do’s & don’ts. Dr Mayank Kapoor also demonstrated the VibraPEP Cough Assistive device, offered by Sanrai Med India, for demonstration among the MD Community.
+
+As the genetic disease poses a lot of pressure & stress on the MD families, our organization also focused on the emotional strength & mental well-being of parents & patients. Emotional Freedom Therapy session by Mrs Deepika Sharma, a Spiritual Healer, was presented and EFT Tapping Techniques were shared to help everyone unlock the potential of their emotions & healing with EFT.
+
+As a token of appreciation, paintings made by our young MD warriors were framed and presented to all the Guests & Speakers. Certificates of Appreciation were also given to the college kids who helped us in organizing this event.
+
+Muscular dystrophies are a group of genetic disorders characterized by progressive muscle degeneration and weakness. As these conditions pose significant challenges for patients and healthcare providers, the seminar aims to shed light on the latest advancements in diagnosis, treatment options, and ongoing research efforts. This seminar provided a platform for the respective Doctors & Companies to share groundbreaking research, innovative diagnostic techniques, and new therapeutic approaches. It featured keynote presentations, panel discussions, and interactive sessions focused on innovative practices and emerging therapies. This seminar proved to be a crucial step in bridging the gap between clinical practice, myths & beliefs. Participants had the opportunity to engage with experts and collaborate on strategies to improve care for those affected by muscular dystrophies.
+
+By gathering experts from various fields, we aim to enhance knowledge, promote innovation, and ultimately improve the quality of care for individuals living with muscular dystrophies. The event was open to healthcare professionals, researchers, students, and advocates who are passionate about making a difference in the lives of those affected by these disorders. Families of MD registered in advance and actively participated in discussions & Q&A. The details of the sessions along with videos will be available on YouTube channels of our organizations for world-wide coverage. For more information about the seminar kindly contact us & please visit our FB pages & websites.
+
+"We are excited to share that this seminar promoted knowledge sharing and collaboration in the field of muscular dystrophies," said Mrs Rama Murli, BMDF. "The insights gained from this event will not only enhance parents’ understanding of these conditions but also foster advancements in patient care and research," said Mrs Gitika Anand, AMD Welfare Association.
+
+We would also like to highlight the need for government intervention in organizing awareness camps on various organs management & care required in case of Genetic Disorders & Rare Diseases. As of now, parents are providing financial & physical assistance for such initiatives. Thank You Mrs Jyothi Sharma, one of the DMD Moms, for sponsoring this event.
+          </div>
+
+          <button id="readmore-btn" onclick="toggleReadMore()" class="mt-4 text-[var(--green-mid)] underline">Read More →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="page px-6 pt-6 pb-16" style="display:none">
+    <div class="maxw">
+      <h2 class="text-4xl font-bold text-center mb-6">About Us</h2>
+      <p class="text-lg text-center mx-auto max-w-3xl mb-10">AARYA Muscular Dystrophy Welfare Association is dedicated to supporting patients and families affected by Muscular Dystrophy. Founded by Mrs. Gitika Anand, a working mother from Gurgaon whose son lives with MD, the organization focuses on spreading awareness, hosting medical camps, and offering emotional and practical support to families.</p>
+
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-center mb-4">Our Mission</h3>
+        <p class="leading-relaxed text-center max-w-3xl mx-auto">Our mission is to create a supportive community where affected families can find hope, resources, and strength. We aim to raise awareness, facilitate access to the latest assistive technologies, organize healthcare seminars, and promote early diagnosis and emotional wellness. We believe no family should feel alone in this journey.</p>
+      </div>
+
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-center mb-4">Our Impact</h3>
+        <ul class="list-disc pl-6 max-w-3xl mx-auto space-y-2">
+          <li>Hosted national seminar with doctors, therapists, and assistive device companies.</li>
+          <li>Organized Emotional Freedom Technique workshops for parents and children.</li>
+          <li>Partnered with ResMed and Sanrai Med for device demos and awareness.</li>
+          <li>Distributed appreciation certificates and patient artwork to speakers.</li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <h3 class="text-2xl font-semibold text-center mb-6">Meet Our Founder</h3>
+        <div class="max-w-xl mx-auto bg-white rounded-2xl p-6 card-shadow text-center">
+          <h4 class="text-xl font-bold">Gitika Anand</h4>
+          <p class="text-sm text-gray-700 mb-2">Founder & President</p>
+          <blockquote class="italic text-md">“As a mother to a child with Muscular Dystrophy, I know the challenges firsthand. Through AMDWA, we want to give every family the strength and guidance they need to keep going. Awareness, compassion, and togetherness — that’s our path forward.”</blockquote>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <h3 class="text-2xl font-semibold text-center mb-6">Our Team</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 text-center card-shadow">
+            <h4 class="text-lg font-semibold">Mr. Ashish Jain</h4>
+            <p class="text-sm">Vice President (CA)</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 text-center card-shadow">
+            <h4 class="text-lg font-semibold">Mr. Rahul Anand</h4>
+            <p class="text-sm">Secretary</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 text-center card-shadow">
+            <h4 class="text-lg font-semibold">Mr. Shalabh Jain</h4>
+            <p class="text-sm">Treasurer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE PAGE -->
+  <section id="donate" class="page px-6 pt-6 pb-16" style="display:none">
+    <div class="maxw text-center">
+      <h2 class="text-4xl font-bold mb-6">Support the Cause</h2>
+      <p class="text-lg max-w-3xl mx-auto mb-8">Your donation helps fund medical camps, emotional therapy, assistive device demos, and community outreach for Muscular Dystrophy families. Your contribution makes an impact.</p>
+
+      <div class="max-w-xl mx-auto bg-white p-6 rounded-lg card-shadow text-left">
+        <p><strong>Account Name:</strong> AARYA MUSCULAR DYSTROPHY WELFARE ASSOCIATION</p>
+        <p><strong>Account Number:</strong> 41844753732</p>
+        <p><strong>IFSC Code:</strong> SBIN0010497</p>
+        <p><strong>Branch:</strong> RACECOURSE DEHRADUN, 94/2 Race Course</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN / INTERNSHIP PAGE (Form embed removed; Apply button only) -->
+  <section id="join" class="page px-6 pt-6 pb-16" style="display:none">
+    <div class="maxw text-center">
+      <h2 class="text-4xl font-bold mb-6">Get Involved</h2>
+
+      <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl card-shadow text-left mb-8">
+        <h3 class="text-2xl font-semibold mb-3">Internship / Volunteering</h3>
+        <p class="mb-4">Join AMDWA as a part-time intern to contribute to outreach, social media, event planning, or volunteer at our medical camps and community drives. We welcome students and community members who can commit a few hours weekly.</p>
+
+        <h4 class="text-lg font-semibold mb-2">Benefits</h4>
+        <ul class="list-disc pl-6 mb-6">
+          <li>Certificate of Internship upon completion</li>
+          <li>Letter of Recommendation for top performers</li>
+          <li>Hands-on experience in nonprofit operations and event coordination</li>
+          <li>Opportunity to make a real social impact</li>
+          <li>Network with professionals and healthcare experts</li>
+        </ul>
+
+        <div class="text-center">
+          <a class="inline-block bg-[var(--green-mid)] hover:bg-[var(--green-dark)] text-white px-6 py-3 rounded font-medium mb-4" target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLScqZjKdyI5RCcFTqW3I-NuKLy1IXUZ5yc6Io5ofzC-O3wC57w/viewform?usp=header" rel="noopener">Open Application Form</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[var(--green-dark)] text-white mt-12">
+    <div class="maxw px-6 py-10 md:flex md:justify-between md:items-start gap-8">
+      <div>
+        <h4 class="font-bold mb-2">Contact Us</h4>
+        <p>Phone: +91-85870 64396</p>
+        <p>Address: Gurgaon, India</p>
+      </div>
+
+      <div class="mt-6 md:mt-0">
+        <h4 class="font-bold mb-2">Follow Us</h4>
+        <ul class="space-y-2">
+          <li><a href="https://www.instagram.com/amdwelfare/" target="_blank" class="underline">Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/1AYvdu1we3/" target="_blank" class="underline">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/amd-welfare-association-ngo-66ba35374" target="_blank" class="underline">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-center text-sm py-4 border-t border-white/10">&copy; 2025 AARYA Muscular Dystrophy Welfare Association. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
